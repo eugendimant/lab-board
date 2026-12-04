@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Report</title>
+<style>
+:root{--ink:#1E2632;--steel:#5A6B80;--light:#8590A0;--line:#D4DAE3;--faint:#EEF1F5;--blue:#011F5B;--red:#990000;--green:#2F6B45;--gold:#8A5A00;--f:17px}
+*{box-sizing:border-box}
+html,body{margin:0;background:#E9ECF0}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+#wrap{width:100%;max-width:1600px;margin:0 auto;overflow:hidden}
+#slide{width:1600px;height:900px;background:#fff;padding:44px 56px 30px;transform-origin:0 0;display:flex;flex-direction:column;font-size:var(--f);line-height:1.35}
+.k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+header{display:flex;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:16px}
+h1{font:400 38px/1.1 Georgia,"Times New Roman",serif;margin:0}
+.sub{color:var(--steel);font-size:18px;margin-top:6px}
+.dots{display:flex;gap:0;margin:8px 48px 0 auto}
+.dot{width:58px;text-align:center;font-size:12px;color:var(--steel);position:relative}
+.dot i{display:block;width:11px;height:11px;border-radius:50%;margin:0 auto 6px;background:var(--steel);position:relative;z-index:1}
+.dot.f i{background:#fff;border:1.5px solid var(--steel)}
+.dot.c i{width:17px;height:17px;margin-top:-3px;margin-bottom:3px;background:var(--blue)}
+.dot.c{color:var(--blue);font-weight:700}
+.dot:not(:last-child)::after{content:"";position:absolute;top:5px;left:50%;width:58px;height:1.5px;background:var(--line)}
+.status{text-align:right;min-width:150px}
+.status b{display:block;font-size:26px;letter-spacing:.02em}
+.goal{display:flex;gap:28px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.goal .k{margin:0;width:300px;flex:none}
+.goal p.g{margin:0;font-size:21px;font-weight:600}
+.goal a{margin-left:auto;font-size:14px;color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px}
+main{flex:1;display:grid;grid-template-columns:300px 1fr 450px;grid-template-rows:1fr auto;grid-template-areas:"a c w" "n s w";min-height:0;padding-top:18px}
+main>section{padding:0 28px;border-left:1px solid var(--line);min-height:0;overflow:hidden}
+#a,#n{padding-left:0;border-left:0}
+#a{grid-area:a}#c{grid-area:c}#w{grid-area:w}#n{grid-area:n}#s{grid-area:s;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#n,#s{border-top:1px solid var(--line);padding-top:16px;margin-top:12px}
+#w{padding-right:0}
+.was{color:var(--steel);margin:0 0 18px}
+.now{font-weight:700;margin:0;padding-left:14px;border-left:4px solid var(--gold)}
+.ch{display:grid;grid-template-columns:1fr 70px;gap:2px 16px;padding:10px 0;border-top:1px solid var(--faint)}
+.ch:first-of-type{border-top:0;padding-top:0}
+.ch .p{font-weight:600}
+.ch .a{color:var(--steel);grid-column:1}
+.ch .s{grid-row:1/3;grid-column:2;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.chh{display:grid;grid-template-columns:1fr 1fr 86px;gap:20px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:8px}
+.lane{display:grid;grid-template-columns:4.4em 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--faint)}
+.lane:first-of-type{border-top:0}
+.lane b{font-size:.94em}
+.step{display:flex;gap:8px;align-items:baseline;margin:0 0 4px}
+.m{flex:none;width:11px;height:11px;border-radius:50%;background:var(--blue);transform:translateY(1px)}
+.m.chk{background:#fff;border:2px solid var(--red)}
+.m.ask{border-radius:0;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.ai{flex:none;font-size:11px;font-weight:700;color:#fff;background:var(--blue);padding:1px 4px;border-radius:2px}
+.step .ans{color:var(--gold);font-weight:700}
+.legend{font-size:12px;color:var(--steel);display:flex;gap:14px;margin:-2px 0 10px;flex-wrap:wrap}
+.legend span{display:flex;gap:5px;align-items:center}
+.loop{margin:2px 0 14px}
+.loop svg{display:block;width:100%;height:auto;overflow:visible}
+.loop p{margin:4px 0 0;font-size:12px;color:var(--steel)}
+.loop .ev{animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards;transform-box:fill-box;transform-origin:center}
+.loop .arc{stroke-dasharray:1;animation:draw 1.2s ease-out backwards}
+@keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
+@keyframes draw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.loop .ev,.loop .arc{animation:none}}
+.dc2{padding:6px 0 6px 10px;border-left:3px solid #5B3FB0;margin-bottom:6px}.dc2 small{display:block;color:var(--steel);font-size:14px}
+.nx{margin:0 0 6px}
+.t{margin:0}
+.nx small{display:block;color:var(--steel);font-size:14px}
+.mark{text-align:right;font-size:12px;color:var(--light);margin-top:8px}
+.post{max-width:1600px;margin:18px auto 40px;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.post a.go{background:#011F5B;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:13px 26px;border-radius:3px}
+.post a.go:hover{background:#0A2E7A}
+.post span{color:#5A6B80;font-size:14px}
+.post details{flex-basis:100%;color:#5A6B80;font-size:14px}
+.post summary{cursor:pointer}
+.post textarea{width:100%;height:70px;margin-top:8px;font:12px/1.3 Consolas,monospace;color:#1E2632;border:1px solid #D4DAE3;padding:8px;resize:vertical}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="slide"></div></div>
+<div class="post"><a class="go" id="go" target="_blank" rel="noopener">Post to the class board</a><span>This posts your report to the class board. It is your Lab Receipt.</span>
+<details><summary>The button does not open?</summary>Open <span id="bu"></span>, paste this board code and click Post:<textarea id="code" readonly onfocus="this.select()"></textarea></details></div>
+<script>
+// ===== DATA: the only part to change =====
+const DATA = {
+  team: "Default Nudge",
+  teamNo: 2,
+  members: "Maya, Leo, Sara",
+  project: "Does a pre-checked box raise sign-ups for a savings plan?",
+  track: "Research",
+  meeting: 5,
+  date: "Wed Feb 17",
+  aiOff: false,
+  goal: "PLAN.md revised: the three likeliest failure risks, each with a fix",
+  link: "github.com/default-nudge/plan",
+  status: "partly",
+  was: "Outcome measured on a 1 to 7 scale. The power code gave n = 98 from an effect size with no source.",
+  now: "Outcome is now a yes/no enrollment choice. Power gives n = 15 per group, checked by hand. We will run 100.",
+  challenges: [
+    { problem: "Our power analysis used an effect size nobody could source", action: "Found Madrian and Shea 2001, reran power, recomputed it by hand", state: "solved" },
+    { problem: "A 1 to 7 rating does not measure enrollment", action: "Rewrote the outcome as a yes/no choice", state: "solved" },
+    { problem: "An attention check could drop a third of the sample", action: "Not yet. Two options in PLAN.md", state: "open" }
+  ],
+  people: [
+    { name: "Maya", steps: [ { kind: "did", text: "Traded plans with Team 3" }, { kind: "did", ai: true, text: "Listed Team 3's failure risks" } ] },
+    { name: "Leo", steps: [ { kind: "checked", text: "Opened Madrian 2001: effect far above d = 0.4" }, { kind: "did", ai: true, text: "Reran power: n = 15" }, { kind: "asked", text: "Keep n = 15 or run 100?", answer: "Run 100." } ] },
+    { name: "Sara", steps: [ { kind: "did", text: "Rewrote the outcome as yes/no" }, { kind: "checked", text: "Recomputed Leo's n by hand: 15 matched" } ] }
+  ],
+  decisions: [
+    { who: "Sara", text: "The outcome is a yes/no choice, not a 1 to 7 rating", why: "A rating measures intention. We rejected it and would switch only if enrollment data were unavailable." },
+    { who: "Leo", text: "Keep n = 15 until the paper is found", why: "The AI's effect size was four times too large." }
+  ],
+  share: "Before trusting an effect size from the AI, open the paper it cites. Ours was off by a factor of four.",
+  question: "Is a pre-registered attention check worth losing a third of the sample?",
+  next: [
+    { task: "Attention-check decision in PLAN.md", who: "Sara", when: "Fri Feb 19" },
+    { task: "power_v2.py with n = 100 and its source", who: "Leo", when: "Fri Feb 19" }
+  ],
+  loop: [
+    { t: "15:48", who: "Maya", what: "plan", d: "build" },
+    { t: "15:51", who: "Leo", what: "review", d: "change" },
+    { t: "15:56", who: "Sara", what: "step" },
+    { t: "16:01", who: "Leo", what: "review", d: "build" },
+    { t: "16:03", who: "Maya", what: "idea", d: "no" },
+    { t: "16:07", who: "Sara", what: "step" },
+    { t: "16:09", who: "Sara", what: "check", d: "pass" },
+    { t: "16:12", who: "Leo", what: "review", d: "build" },
+    { t: "16:15", who: "Maya", what: "plan", d: "team" },
+    { t: "16:19", who: "Sara", what: "step" },
+    { t: "16:22", who: "Leo", what: "risk", d: "open" },
+    { t: "16:24", who: "Sara", what: "check", d: "fail" }
+  ]
+};
+// ===== Do not change below this line =====
+const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])).replace(/ ([=<>+]) /g, "\u00a0$1\u00a0");
+const D = DATA, ST = { done: ["Done", "--green"], partly: ["Partly", "--gold"], "not done": ["Not done", "--red"] };
+const st = ST[String(D.status).toLowerCase()] || ST.partly;
+const MS = [[1, "Kickoff"], [3, "Launch"], [5, "M1"], [7, "M2"], [9, "M3"], [11, "M4"], [13, "Final"]];
+const SS = { solved: ["Solved", "--green"], partly: ["Partly", "--gold"], open: ["Open", "--red"] };
+const href = D.link ? (/^https?:/.test(D.link) ? D.link : "https://" + D.link) : "";
+const dots = MS.map(([n, l]) => `<div class="dot ${n === D.meeting ? "c" : n > D.meeting ? "f" : ""}"><i></i>${l}</div>`).join("");
+function loopSVG(ev, dark) {
+  // Team loop: one lane per person, notes coloured by the Builder's decision, build steps as squares, checks as rings.
+  ev = (Array.isArray(ev) ? ev : []).filter(e => e && /^\d{1,2}:?\d{2}$/.test(String(e.t || "").trim()) && e.who).slice(0, 40);
+  if (ev.length < 2) return "";
+  const min = s => { s = String(s).trim().replace(":", ""); return +s.slice(0, -2) * 60 + +s.slice(-2); };
+  const C = dark ? { ink: "#E9EDF2", mute: "#8C97A6", line: "#26303B", build: "#58B47A", change: "#D9A441", no: "#E0675F", open: "#8C97A6", step: "#7FA7FF", bg: "#0E1217", dec: "#B49CFF" }
+                 : { ink: "#1E2632", mute: "#5A6B80", line: "#D4DAE3", build: "#2F6B45", change: "#8A5A00", no: "#990000", open: "#8590A0", step: "#011F5B", bg: "#fff", dec: "#5B3FB0" };
+  const who = []; ev.filter(e => e.what === "step").concat(ev).forEach(e => { const n = String(e.who).slice(0, 14); if (!who.includes(n)) who.push(n); }); const f1 = n => String(n || "").trim().split(/\s+/)[0].toLowerCase(); (Array.isArray(D.people) ? D.people : []).forEach(x => { const n = String(x && x.name || "").trim().split(/\s+/)[0].slice(0, 14); if (n && !/^(the )?team$/i.test(n) && !who.some(w => f1(w) === f1(n))) who.push(n); });
+  const lanes = who.slice(0, 6), T = ev.map(e => min(e.t)), t0 = Math.min(...T), t1 = Math.max(...T, t0 + 10);
+  const W = 420, nameW = 62, lh = 22, top = 4, H = top + lanes.length * lh + 18, x = t => nameW + 8 + (t - t0) / (t1 - t0) * (W - nameW - 16);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dl = t => `style="animation-delay:${(.3 + 3.2 * (t - t0) / (t1 - t0)).toFixed(2)}s"`;
+  const stp = ev.filter(e => String(e.what).toLowerCase() === "step").map(e => ({ t: min(e.t), i: lanes.indexOf(String(e.who).slice(0, 14)) })).filter(z => z.i >= 0);
+  let arcs = "";
+  let g = lanes.map((n, i) => `<text x="0" y="${top + i * lh + 15}" font-size="12" font-weight="600" fill="${C.ink}">${esc(n)}</text><line x1="${nameW}" x2="${W}" y1="${top + i * lh + 11}" y2="${top + i * lh + 11}" stroke="${C.line}"/>`).join("");
+  const cnt = { notes: 0, build: 0, change: 0, no: 0, noted: 0, open: 0, step: 0, pass: 0, checks: 0, dec: 0 };
+  ev.forEach(e => {
+    const i = lanes.indexOf(String(e.who).slice(0, 14)); if (i < 0) return;
+    const cx = x(min(e.t)), cy = top + i * lh + 11, d = String(e.d || "").toLowerCase(), w = String(e.what || "").toLowerCase();
+    const tm = min(e.t), o = `class="ev" ${dl(tm)}`;
+    if (w === "step") { cnt.step++; g += `<rect ${o} x="${cx - 4.5}" y="${cy - 4.5}" width="9" height="9" fill="${C.step}"/>`; }
+    else if (w === "check") { cnt.checks++; if (d === "pass") cnt.pass++; g += `<circle ${o} cx="${cx}" cy="${cy}" r="5" fill="${C.bg}" stroke="${d === "fail" ? C.no : C.ink}" stroke-width="${d === "fail" ? 3 : 2}"/>`; }
+    else if (w === "decision") { cnt.dec++; g += `<path ${o} d="M${cx} ${cy - 6}L${cx + 6} ${cy}L${cx} ${cy + 6}L${cx - 6} ${cy}Z" fill="${C.dec}"/>`; }
+    else if (w === "handover") { g += `<line x1="${cx}" x2="${cx}" y1="${top}" y2="${top + lanes.length * lh}" stroke="${C.mute}" stroke-dasharray="3 3"/>`; }
+    else if (w === "conflict") { g += `<path d="M${cx - 4} ${cy - 4}L${cx + 4} ${cy + 4}M${cx + 4} ${cy - 4}L${cx - 4} ${cy + 4}" stroke="${C.no}" stroke-width="2"/>`; }
+    else { cnt.notes++; const k = ["build", "change", "no", "noted"].includes(d) ? d : "open"; cnt[k]++;
+      g += k === "noted" ? `<circle ${o} cx="${cx}" cy="${cy}" r="4.5" fill="${C.open}"/>` : k === "open" ? `<circle ${o} cx="${cx}" cy="${cy}" r="4.5" fill="${C.bg}" stroke="${C.open}" stroke-width="1.6"/>` : `<circle ${o} cx="${cx}" cy="${cy}" r="5" fill="${C[k]}"/>`;
+      const z = (k === "build" || k === "change") && i > 0 ? stp.find(q => q.t > tm) : null;
+      if (z) { const sx = x(z.t), sy = top + z.i * lh + 11, mx = (cx + sx) / 2; arcs += `<path class="arc" pathLength="1" ${dl(tm)} d="M${cx.toFixed(1)} ${cy}C${mx.toFixed(1)} ${cy} ${mx.toFixed(1)} ${sy} ${(sx - 5).toFixed(1)} ${sy}" fill="none" stroke="${C[k]}" stroke-width="1.3" stroke-opacity=".6"/>`; } }
+  });
+  const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  g += `<text x="${nameW + 8}" y="${H - 2}" font-size="11" fill="${C.mute}">${hm(t0)}</text><text x="${W}" y="${H - 2}" font-size="11" fill="${C.mute}" text-anchor="end">${hm(t1)}</text>`;
+  const pl = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+  const line = `${pl(cnt.notes, "note")} from teammates: <b style="color:${C.build}">${cnt.build} built</b> &middot; <b style="color:${C.change}">${cnt.change} changed</b> &middot; <b style="color:${C.no}">${cnt.no} declined</b>${cnt.noted ? ` &middot; ${cnt.noted} noted` : ""} &middot; ${cnt.open} open<br>${cnt.dec ? `<b style="color:${C.dec}">${pl(cnt.dec, "decision")} by students</b> &middot; ` : ""}${pl(cnt.step, "build step")}${cnt.checks ? ` &middot; checks ${cnt.pass} of ${cnt.checks} passed` : ""}`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Team loop timeline">${arcs}${g}</svg><p>${line}</p>`;
+}
+const steps = s => {
+  const mk = s.kind === "checked" ? '<span class="m chk"></span>' : s.kind === "asked" ? '<span class="m ask"></span>' : '<span class="m"></span>';
+  return `<p class="step">${mk}${s.ai ? '<span class="ai">AI</span>' : ""}<span>${E(s.text)}${s.answer ? ' <span class="ans">' + E(s.answer) + "</span>" : ""}</span></p>`;
+};
+document.getElementById("slide").innerHTML = `
+<header>
+  <div><h1>${E(D.team)}</h1><div class="sub">${E(D.project)}</div>
+  <div class="sub">${D.teamNo ? "Team " + E(D.teamNo) + " &middot; " : ""}Meeting ${E(D.meeting)}, ${E(D.date)} &middot; ${E(D.track)} track${D.members ? " &middot; " + E(D.members) : ""}${D.aiOff ? " &middot; AI off" : ""}</div></div>
+  <div class="dots">${dots}</div>
+  <div class="status"><p class="k" style="color:var(--steel)">Goal reached</p><b style="color:var(${st[1]})">${st[0].toUpperCase()}</b></div>
+</header>
+<div class="goal"><p class="k">Goal</p><p class="g">${E(D.goal)}</p>${href ? `<a href="${E(href)}">${E(D.link)}</a>` : ""}</div>
+<main>
+  <section id="a">${D.was ? `<p class="k">At start</p><p class="was">${E(D.was)}</p>` : ""}<p class="k">At end</p><p class="now" style="border-color:var(${st[1]})">${E(D.now)}</p></section>
+  <section id="c"><p class="k">Challenges and what we did</p>
+    ${(D.challenges || []).map(c => { const s = SS[String(c.state).toLowerCase()] || SS.open; return `<div class="ch"><div class="p">${E(c.problem)}</div><div class="s" style="color:var(${s[1]})">${s[0]}</div><div class="a">${E(c.action)}</div></div>`; }).join("")}
+    ${(D.decisions || []).length ? `<p class="k" style="color:var(--steel);margin-top:14px">Decisions we made</p>` + D.decisions.map(x => `<div class="dc2"><b>${E(x.who)}</b> ${E(x.text)}${x.why ? `<small>${E(x.why)}</small>` : ""}</div>`).join("") : ""}
+  </section>
+  <section id="w">${loopSVG(D.loop) ? `<p class="k">How the team worked</p><div class="loop">${loopSVG(D.loop)}</div>` : ""}<p class="k">Who did what</p>
+    <div class="legend"><span><span class="m"></span>did</span>${D.aiOff ? "" : '<span><span class="ai">AI</span>with AI</span>'}<span><span class="m chk"></span>checked</span><span><span class="m ask"></span>asked Eugen</span></div>
+    ${(D.people || []).map(p => `<div class="lane"><b>${E(p.name)}</b><div>${(p.steps || []).map(steps).join("")}</div></div>`).join("")}
+  </section>
+  <section id="n"><p class="k">Next: who, by when</p>${(D.next || []).map(n => `<p class="nx">${E(n.task)}<small>${E(n.who)} &middot; ${E(n.when)}</small></p>`).join("")}</section>
+  <section id="s" style="${D.share && D.question ? "" : "grid-template-columns:1fr"}">${D.share ? `<div><p class="k" style="color:var(--green)">Worth sharing</p><p class="t">${E(D.share)}</p></div>` : ""}${D.question ? `<div><p class="k" style="color:var(--red)">Open question</p><p class="t">${E(D.question)}</p></div>` : ""}</section>
+</main>
+<div class="mark">BDS 5880 &middot; Lab Report</div>`;
+const slide = document.getElementById("slide");
+const over = () => slide.scrollHeight > 900 || [...document.querySelectorAll("main>section")].some(s => s.scrollHeight > s.clientHeight + 1);
+for (let f = 21; f >= 12; f -= 0.5) { slide.style.setProperty("--f", f + "px"); if (!over()) break; }
+function fit() { const k = Math.min(1, document.getElementById("wrap").clientWidth / 1600); slide.style.transform = `scale(${k})`; document.getElementById("wrap").style.height = 900 * k + "px"; const pb = document.querySelector(".post"); if (pb) pb.style.padding = `0 ${56 * k}px`; }
+addEventListener("resize", fit); fit();
+const BOARD = { url: "__BOARD_URL__", m: __MEETING__, v: 1 };
+(async () => {
+  const b64 = u => { let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+  const raw = new TextEncoder().encode(JSON.stringify(DATA));
+  let code;
+  try { const z = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); code = "z." + b64(z); }
+  catch (e) { code = "j." + b64(raw); }
+  const m = D.meeting || BOARD.m;
+  document.getElementById("go").href = BOARD.url + "/?m=" + m + "&post=" + code;
+  document.getElementById("code").value = code;
+  document.getElementById("bu").textContent = BOARD.url.replace(/^https?:\/\//, "");
+})();
+</script>
+</body>
+</html>
