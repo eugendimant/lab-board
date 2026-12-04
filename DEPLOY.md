@@ -15,7 +15,7 @@
 
 ```toml
 GITHUB_TOKEN = "paste the token here"
-BOARD_KEY = "vnPtXqA_SAIQ"
+BOARD_KEY = "choose a long random string"
 GEMINI_API_KEY = "paste a free key from https://aistudio.google.com/apikey"
 ```
 
