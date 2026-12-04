@@ -1,4 +1,4 @@
-"""BDS 5880 Lab Board. Teams post their Lab Report from Claude with one click; the board shows every team live.
+"""AI-lab board. Teams post their Lab Report from Claude with one click; the board shows every team live.
 
 Secrets (Streamlit app settings): GITHUB_TOKEN (contents read/write on eugendimant/teaching), BOARD_KEY (the board
 opens only with ?b=BOARD_KEY), GEMINI_API_KEY and LAB_MODEL (optional, for the AI synthesis). See DEPLOY.md."""
@@ -12,7 +12,7 @@ from board.store import GitHubStore, MemoryStore, ROOT
 from board import synth as SY
 
 HERE = Path(__file__).parent
-st.set_page_config(page_title="BDS 5880 Lab Board", page_icon=None, layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="AI-lab", page_icon=None, layout="wide", initial_sidebar_state="collapsed")
 
 
 def secret(name: str, default: str = "") -> str:
@@ -80,7 +80,7 @@ st.markdown("""<style>
 iframe{display:block}
 .lb-form{max-width:760px;margin:9vh auto 0;padding:0 24px;color:#E9EDF2;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
 .lb-form h1{font:400 40px/1.1 Georgia,serif;margin:0 0 12px}
-.lb-form p{color:#8C97A6;font-size:17px;line-height:1.45}
+.lb-form p{color:#8C97A6;font-size:17px;line-height:1.45;margin:0 0 32px}
 .stTextArea textarea{background:#151B22!important;color:#E9EDF2!important;border:1px solid #26303B!important;font-family:ui-monospace,Consolas,monospace!important}
 .stButton button{background:#D9A441!important;color:#0E1217!important;border:0!important;font-weight:700!important}
 </style>""", unsafe_allow_html=True)

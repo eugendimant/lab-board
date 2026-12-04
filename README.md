@@ -1,4 +1,4 @@
-# BDS 5880 Lab Board
+# AI-lab board
 
 Each team clicks **Post to the class board** under its Lab Report in Claude. The report's own script packs the report into the link, so nothing is typed or uploaded. The board shows every team live:
 

@@ -199,7 +199,7 @@ document.getElementById("slide").innerHTML = `
   <section id="n"><p class="k">Next: who, by when</p>${(D.next || []).map(n => `<p class="nx">${E(n.task)}<small>${E(n.who)} &middot; ${E(n.when)}</small></p>`).join("")}</section>
   <section id="s" style="${D.share && D.question ? "" : "grid-template-columns:1fr"}">${D.share ? `<div><p class="k" style="color:var(--green)">Worth sharing</p><p class="t">${E(D.share)}</p></div>` : ""}${D.question ? `<div><p class="k" style="color:var(--red)">Open question</p><p class="t">${E(D.question)}</p></div>` : ""}</section>
 </main>
-<div class="mark">BDS 5880 &middot; Lab Report</div>`;
+<div class="mark">AI-lab &middot; Lab Report</div>`;
 const slide = document.getElementById("slide");
 const over = () => slide.scrollHeight > 900 || [...document.querySelectorAll("main>section")].some(s => s.scrollHeight > s.clientHeight + 1);
 for (let f = 21; f >= 12; f -= 0.5) { slide.style.setProperty("--f", f + "px"); if (!over()) break; }
